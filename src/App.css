@@ -37,3 +37,136 @@
   border: 1px solid #ccc;
   border-radius: 4px;
 }
+
+/* Contenedor general de cards con grillas */
+.grid {
+  display: grid;
+  /* Columnas responsivas */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px;
+  padding: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Cada tarjeta (CardItem) */
+.grid > div,
+.card-item {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.grid > div:hover {
+  transform: translateY(-5px);
+}
+
+/* Imágenes dentro de las tarjetas */
+.grid img {
+  width: 100%;
+  max-width: 160px;
+  height: 160px;
+  object-fit: contain;
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+
+/* Textos dentro de las tarjetas */
+.grid h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 5px 0;
+}
+
+.grid p {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 2px 0;
+}
+
+/* Contenedor exclusivo para busqueda de un solo Pokémon */
+.single-pokemon-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40vh;
+  width: 100%;
+}
+
+.single-pokemon-container > div {
+  display: flex !important;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Estilos para la paginación */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 25px 0;
+  color: white;
+  font-weight: bold;
+}
+
+.pagination button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition:
+    background-color 0.2s,
+    opacity 0.2s;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: #2563eb;
+}
+
+.pagination button:disabled {
+  background-color: #64748b;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Contenedor para la paginación */
+.pagination-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.direct-navigation {
+  display: flex;
+  gap: 20px;
+}
+
+.btn-direct {
+  background-color: transparent;
+  color: #93c5fd;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn-direct:hover {
+  color: #ffffff;
+}

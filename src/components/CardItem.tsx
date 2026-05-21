@@ -1,5 +1,6 @@
 import React from "react";
 import type { Pokemon } from "../types/pokemon";
+import "../App.css";
 
 // Interfaz de Props
 interface CardItemProps {

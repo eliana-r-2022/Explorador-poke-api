@@ -1,5 +1,6 @@
 import type { Pokemon } from "../types/pokemon";
 import CardItem from "./CardItem";
+import "../App.css";
 
 // Interfaz de Props para el componente PokemonGrid
 interface PokemonGridProps {
