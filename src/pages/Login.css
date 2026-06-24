@@ -101,3 +101,8 @@
   margin-bottom: 20px;
   font-weight: 600;
 }
+
+.input-error {
+  border: 2px solid #ff4d4d !important;
+  background-color: #ffe6e6;
+}

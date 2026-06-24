@@ -29,20 +29,13 @@ const CardItem: React.FC<CardItemProps> = ({ pokemon }) => {
           ))}
         </div>
       </div>
-      {/* --- AQUÍ AGREGAMOS LA REDIRECCIÓN --- */}
-      <Link
-        to={`/item/${pokemon.id}`}
-        className="btn-detail"
-        style={{
-          display: "block",
-          textAlign: "center",
-          marginTop: "10px",
-          textDecoration: "none",
-        }}
-      >
-        Ver Detalle
+      {/* --- BOTÓN DE VER DETALLE --- */}
+      <Link to={`/item/${pokemon.id}`} className="btn-detail-link">
+        <button type="button" className="btn-detail">
+          Ver Detalle
+        </button>
       </Link>
-      {/* ------------------------------------- */}
+      {/* ----------------------------- */}
     </div>
   );
 };

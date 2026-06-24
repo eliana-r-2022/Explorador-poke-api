@@ -10,8 +10,12 @@ const API_URL = import.meta.env.VITE_API_URL;
 export const Home: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState<string>("");
 
+  // --- NUEVOS ESTADOS PARA PAGINACIÓN LOCAL ---
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const POKEMONS_PER_PAGE = 20;
+  // --------------------------------------------
+
   // 1. Le pedimos al hook los 151 Pokémon de una.
-  // Al no usar paginación por páginas de 20, la URL queda fija y limpia.
   const {
     data: pokemonList,
     loading,
@@ -24,7 +28,6 @@ export const Home: React.FC = () => {
   const handleSearch = (query: string) => {
     let cleanQuery = query.trim().toLowerCase();
 
-    // Diccionario para que encuentre a Miau y Persa con sus nombres en español
     const traducciones: Record<string, string> = {
       miau: "meowth",
       meow: "meowth",
@@ -37,10 +40,10 @@ export const Home: React.FC = () => {
     }
 
     setSearchQuery(cleanQuery);
+    setCurrentPage(1); // ¡Clave! Reiniciamos a la página 1 cuando el usuario busca algo
   };
 
   // 2. FILTRADO LOCAL IMPACABLE: Buscamos sobre los 151 cargados en memoria.
-  // Esto es instantáneo, 100% tipado estricto y no hace peticiones extras que rompan el hook.
   const filteredPokemons: Pokemon[] =
     pokemonList && Array.isArray(pokemonList)
       ? pokemonList.filter(
@@ -49,6 +52,33 @@ export const Home: React.FC = () => {
             pokemon.id.toString().includes(searchQuery),
         )
       : [];
+
+  // --- LÓGICA DE RECORTE PARA PAGINACIÓN ---
+  // Calculamos los índices del recorte
+  const indexOfLastPokemon = currentPage * POKEMONS_PER_PAGE;
+  const indexOfFirstPokemon = indexOfLastPokemon - POKEMONS_PER_PAGE;
+
+  // Obtenemos solo los Pokémon de la página actual
+  const currentPokemons = filteredPokemons.slice(
+    indexOfFirstPokemon,
+    indexOfLastPokemon,
+  );
+
+  // Calculamos el total de páginas necesarias basándonos en la lista filtrada
+  const totalPages = Math.ceil(filteredPokemons.length / POKEMONS_PER_PAGE);
+
+  const handleNextPage = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage((prev) => prev + 1);
+    }
+  };
+
+  const handlePrevPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage((prev) => prev - 1);
+    }
+  };
+  // -----------------------------------------
 
   return (
     <main>
@@ -64,7 +94,37 @@ export const Home: React.FC = () => {
               No se encontró ningún Pokémon con ese nombre o ID.
             </p>
           ) : (
-            <PokemonGrid pokemonList={filteredPokemons} />
+            <>
+              {/* Pasamos a la grilla únicamente los Pokémon recortados para esta página */}
+              <PokemonGrid pokemonList={currentPokemons} />
+
+              {/* MOSTRAR CONTROLES SOLO SI HAY MÁS DE UNA PÁGINA */}
+              {totalPages > 1 && (
+                <div className="pagination-container">
+                  <button
+                    type="button"
+                    onClick={handlePrevPage}
+                    disabled={currentPage === 1}
+                    className="btn-pagination"
+                  >
+                    ← Anterior
+                  </button>
+
+                  <span className="page-indicator">
+                    Página {currentPage} de {totalPages}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={handleNextPage}
+                    disabled={currentPage === totalPages}
+                    className="btn-pagination"
+                  >
+                    Siguiente →
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </>
       )}

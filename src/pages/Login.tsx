@@ -57,6 +57,7 @@ export const Login: React.FC = () => {
               {...register("trainerName", {
                 required: "El nombre de entrenador es obligatorio.",
               })}
+              className={errors.trainerName ? "input-error" : ""}
             />
             {errors.trainerName && (
               <span className="error-message">
@@ -79,6 +80,7 @@ export const Login: React.FC = () => {
                   message: "El formato de correo no es válido.",
                 },
               })}
+              className={errors.email ? "input-error" : ""}
             />
             {errors.email && (
               <span className="error-message">{errors.email.message}</span>
@@ -92,6 +94,7 @@ export const Login: React.FC = () => {
               id="pin"
               type="password"
               placeholder="Mínimo 6 caracteres"
+              maxLength={12}
               {...register("pin", {
                 required: "El PIN de seguridad es obligatorio.",
                 minLength: {
@@ -99,6 +102,7 @@ export const Login: React.FC = () => {
                   message: "El PIN debe tener al menos 6 caracteres.",
                 },
               })}
+              className={errors.pin ? "input-error" : ""}
             />
             {errors.pin && (
               <span className="error-message">{errors.pin.message}</span>

@@ -12,7 +12,7 @@ const Details = () => {
     data: pokemon,
     loading,
     error,
-  } = useFetch<Pokemon>(`${API_URL}pokemon/${id}?`, 0);
+  } = useFetch<Pokemon>(`${API_URL}pokemon/${id}`, 0);
 
   const { addFavorite, removeFavorite, isFavorite } = useFavorites();
 
