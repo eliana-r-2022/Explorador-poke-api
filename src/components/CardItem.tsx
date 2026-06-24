@@ -1,6 +1,7 @@
 import React from "react";
 import type { Pokemon } from "../types/pokemon";
 import "../App.css";
+import { Link } from "react-router-dom";
 
 // Interfaz de Props
 interface CardItemProps {
@@ -28,6 +29,20 @@ const CardItem: React.FC<CardItemProps> = ({ pokemon }) => {
           ))}
         </div>
       </div>
+      {/* --- AQUÍ AGREGAMOS LA REDIRECCIÓN --- */}
+      <Link
+        to={`/item/${pokemon.id}`}
+        className="btn-detail"
+        style={{
+          display: "block",
+          textAlign: "center",
+          marginTop: "10px",
+          textDecoration: "none",
+        }}
+      >
+        Ver Detalle
+      </Link>
+      {/* ------------------------------------- */}
     </div>
   );
 };

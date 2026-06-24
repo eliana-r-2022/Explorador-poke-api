@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import "../App.css";
 
-// Definimos la interfaz para las Props
 interface SearchBarProps {
   onSearch: (searchTerm: string) => void;
 }
@@ -9,17 +8,18 @@ interface SearchBarProps {
 const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
   const [inputValue, setInputValue] = useState<string>("");
 
-  // Tipado estricto para el cambio en el input [cite: 38]
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value);
   };
 
-  // Tipado estricto para el envío del formulario [cite: 38]
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (inputValue.trim()) {
-      onSearch(inputValue.toLowerCase());
-    }
+
+    // 1. Limpiamos los espacios extras de las puntas y convertimos espacios internos en guiones
+    const formattedValue = inputValue.trim().toLowerCase().replace(/\s+/g, "-");
+
+    // 2. Enviamos el valor formateado (si está vacío, mandará "" y la Home restaurará la lista normal)
+    onSearch(formattedValue);
   };
 
   return (
@@ -27,9 +27,9 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
       <input
         className="search-input"
         type="text"
-        placeholder="Buscar Pokémon por nombre..."
+        placeholder="Buscar Pokémon por nombre o ID..."
         value={inputValue}
-        onChange={handleChange} // Evento tipado
+        onChange={handleChange}
       />
       <button className="btn-search" type="submit">
         Buscar

@@ -1,11 +1,20 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import "../App.css";
 
 // Componente de encabezado con título y subtítulo
 const Header: React.FC = () => {
   return (
-    <header className="app-header">
+    <header
+      className="main-header"
+      style={{ position: "relative", width: "100%", padding: "20px 0" }}
+    >
       <h1>Explorador de Pokémon</h1>
       <h3>React y TypeScript</h3>
+      {/* Botón de Login alineado a la derecha */}
+      <Link to="/login" className="header-login-btn">
+        👤 Ingreso Entrenador
+      </Link>
     </header>
   );
 };

@@ -4,13 +4,13 @@ import "../App.css";
 
 // Interfaz de Props para el componente PokemonGrid
 interface PokemonGridProps {
-  pokemons: Pokemon[];
+  pokemonList: Pokemon[];
 }
 // Muestra una cuadrícula de Pokémon usando el componente CardItem para cada uno
-const PokemonGrid: React.FC<PokemonGridProps> = ({ pokemons }) => {
+const PokemonGrid: React.FC<PokemonGridProps> = ({ pokemonList }) => {
   return (
     <div className="grid">
-      {pokemons.map((pokemon) => (
+      {pokemonList.map((pokemon) => (
         <CardItem key={pokemon.id} pokemon={pokemon} />
       ))}
     </div>
