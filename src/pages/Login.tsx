@@ -3,7 +3,6 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { Link } from "react-router-dom";
 import "./Login.css";
 
-// Definimos estrictamente los campos del formulario para TypeScript
 interface IFormInputs {
   trainerName: string;
   email: string;
@@ -13,7 +12,7 @@ interface IFormInputs {
 export const Login: React.FC = () => {
   const [isSuccess, setIsSuccess] = useState<boolean>(false);
 
-  // Inicializamos react-hook-form
+  // Inicialización de react-hook-form
   const {
     register,
     handleSubmit,
@@ -21,13 +20,11 @@ export const Login: React.FC = () => {
     reset,
   } = useForm<IFormInputs>();
 
-  // Simulación del Login exitoso al pasar todas las validaciones
   const onSubmit: SubmitHandler<IFormInputs> = (data) => {
     console.log("Datos del Entrenador:", data);
     setIsSuccess(true);
-    reset(); // Limpia los inputs del formulario
+    reset();
 
-    // Ocultamos el mensaje de éxito después de 4 segundos
     setTimeout(() => setIsSuccess(false), 4000);
   };
 

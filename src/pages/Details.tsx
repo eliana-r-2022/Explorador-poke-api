@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useFetch } from "../hooks/useFetch";
 import { useFavorites } from "../hooks/useFavorites";
 import type { Pokemon } from "../types/pokemon";
-import "./Details.css"; // Creamos un archivo de estilos exclusivo
+import "./Details.css";
 
 const API_URL = import.meta.env.VITE_API_URL;
 

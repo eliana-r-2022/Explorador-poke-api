@@ -1,58 +1,95 @@
-/*Botón de reinicio*/
-.btn-reset {
-  display: block;
-  margin: 10px auto 20px;
-  padding: 8px 16px;
-  background-color: #ef5350;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.btn-reset:hover {
-  background-color: #d32f2f;
-}
-
 /*Botón del buscador*/
 .btn-search {
-  display: block;
-  margin: 10px auto 20px;
-  padding: 8px 16px;
-  background-color: #2a6ad8;
+  background-color: #2563eb;
   color: white;
+  padding: 12px 24px;
   border: none;
-  border-radius: 4px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
-  font-weight: bold;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.search-bar {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin: 30px auto;
+  max-width: 600px;
+  width: 100%;
+  padding: 0 20px;
 }
 
 /*Input del buscador*/
 .search-input {
-  display: block;
-  margin: 10px auto 20px;
-  padding: 8px 16px;
-  width: 200px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 1rem;
+  color: #ffffff;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Color del texto del placeholder */
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Efecto al hacer clic en el input (Focus) */
+.search-input:focus {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
+}
+
+.btn-search:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.btn-search:active {
+  transform: translateY(1px);
+}
+
+/* Botón Volver */
+.btn-volver {
+  background-color: #475569;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-volver:hover {
+  background-color: #334155;
 }
 
 /* Contenedor general de cards con grillas */
 .grid {
   display: grid;
-  /* Columnas responsivas */
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
   gap: 25px;
   padding: 30px;
   max-width: 1200px;
   margin: 0 auto;
+  justify-content: center;
 }
 
 /* Cada tarjeta (CardItem) */
 .grid > div,
 .card-item {
-  background-color: rgba(255, 255, 255, 0.95);
+  background-color: rgba(103, 145, 235, 0.2);
   border-radius: 15px;
   padding: 25px 20px;
   display: flex;

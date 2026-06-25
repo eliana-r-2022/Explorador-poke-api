@@ -10,9 +10,6 @@ export function useFetch<T>(url: string, offset: number) {
       try {
         setLoading(true);
 
-        // Validación inteligente de URL:
-        // Si la URL es para la lista general (tiene 'limit='), le sumamos el offset.
-        // Si es un detalle individual (un ID), usamos la URL limpia.
         let finalUrl = url;
         if (url.includes("limit=") && !url.includes(`offset=`)) {
           finalUrl = `${url}&offset=${offset}`;
@@ -44,7 +41,6 @@ export function useFetch<T>(url: string, offset: number) {
           setError("Ocurrió un error inesperado");
         }
       } finally {
-        // <--- ¡Corregido acá!
         setLoading(false);
       }
     };

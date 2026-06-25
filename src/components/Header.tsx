@@ -11,7 +11,6 @@ const Header: React.FC = () => {
     >
       <h1>Explorador de Pokémon</h1>
       <h3>React y TypeScript</h3>
-      {/* Botón de Login alineado a la derecha */}
       <Link to="/login" className="header-login-btn">
         👤 Ingreso Entrenador
       </Link>

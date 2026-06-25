@@ -29,13 +29,11 @@ const CardItem: React.FC<CardItemProps> = ({ pokemon }) => {
           ))}
         </div>
       </div>
-      {/* --- BOTÓN DE VER DETALLE --- */}
       <Link to={`/item/${pokemon.id}`} className="btn-detail-link">
         <button type="button" className="btn-detail">
           Ver Detalle
         </button>
       </Link>
-      {/* ----------------------------- */}
     </div>
   );
 };

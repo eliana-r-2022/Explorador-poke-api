@@ -64,7 +64,11 @@
 
 body {
   margin: 0;
-  background: linear-gradient(135deg, #2f4c82 0%, #102c53 100%);
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+  background-attachment: fixed;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
 }
 
 h1,

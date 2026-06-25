@@ -7,6 +7,8 @@ interface SearchBarProps {
 
 const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
   const [inputValue, setInputValue] = useState<string>("");
+  // Agregamos un estado para saber si el usuario aplicó una búsqueda efectiva
+  const [hasSearched, setHasSearched] = useState<boolean>(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value);
@@ -15,11 +17,18 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // 1. Limpiamos los espacios extras de las puntas y convertimos espacios internos en guiones
     const formattedValue = inputValue.trim().toLowerCase().replace(/\s+/g, "-");
 
-    // 2. Enviamos el valor formateado (si está vacío, mandará "" y la Home restaurará la lista normal)
     onSearch(formattedValue);
+    // Si mandó un texto, activamos el botón de volver. Si buscó vacío, se apaga.
+    setHasSearched(formattedValue !== "");
+  };
+
+  // Nueva función para restaurar todo al inicio
+  const handleClear = () => {
+    setInputValue("");
+    setHasSearched(false);
+    onSearch("");
   };
 
   return (
@@ -34,6 +43,12 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
       <button className="btn-search" type="submit">
         Buscar
       </button>
+
+      {hasSearched && (
+        <button className="btn-volver" type="button" onClick={handleClear}>
+          Volver al Inicio
+        </button>
+      )}
     </form>
   );
 };

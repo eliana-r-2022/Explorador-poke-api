@@ -10,20 +10,14 @@ const API_URL = import.meta.env.VITE_API_URL;
 export const Home: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState<string>("");
 
-  // --- NUEVOS ESTADOS PARA PAGINACIÓN LOCAL ---
   const [currentPage, setCurrentPage] = useState<number>(1);
   const POKEMONS_PER_PAGE = 20;
-  // --------------------------------------------
 
-  // 1. Le pedimos al hook los 151 Pokémon de una.
   const {
     data: pokemonList,
     loading,
     error,
-  } = useFetch<Pokemon[]>(
-    `${API_URL}pokemon?limit=151`,
-    0, // Offset fijo en 0 porque cargamos toda la primera generación junta
-  );
+  } = useFetch<Pokemon[]>(`${API_URL}pokemon?limit=151`, 0);
 
   const handleSearch = (query: string) => {
     let cleanQuery = query.trim().toLowerCase();
@@ -40,10 +34,9 @@ export const Home: React.FC = () => {
     }
 
     setSearchQuery(cleanQuery);
-    setCurrentPage(1); // ¡Clave! Reiniciamos a la página 1 cuando el usuario busca algo
+    setCurrentPage(1);
   };
 
-  // 2. FILTRADO LOCAL IMPACABLE: Buscamos sobre los 151 cargados en memoria.
   const filteredPokemons: Pokemon[] =
     pokemonList && Array.isArray(pokemonList)
       ? pokemonList.filter(
@@ -53,7 +46,6 @@ export const Home: React.FC = () => {
         )
       : [];
 
-  // --- LÓGICA DE RECORTE PARA PAGINACIÓN ---
   // Calculamos los índices del recorte
   const indexOfLastPokemon = currentPage * POKEMONS_PER_PAGE;
   const indexOfFirstPokemon = indexOfLastPokemon - POKEMONS_PER_PAGE;
@@ -78,7 +70,6 @@ export const Home: React.FC = () => {
       setCurrentPage((prev) => prev - 1);
     }
   };
-  // -----------------------------------------
 
   return (
     <main>
@@ -95,10 +86,7 @@ export const Home: React.FC = () => {
             </p>
           ) : (
             <>
-              {/* Pasamos a la grilla únicamente los Pokémon recortados para esta página */}
               <PokemonGrid pokemonList={currentPokemons} />
-
-              {/* MOSTRAR CONTROLES SOLO SI HAY MÁS DE UNA PÁGINA */}
               {totalPages > 1 && (
                 <div className="pagination-container">
                   <button

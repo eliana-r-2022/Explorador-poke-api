@@ -14,7 +14,6 @@ const NotFound: React.FC = () => {
         padding: "20px",
       }}
     >
-      {/* Un emoji o podés poner una imagen de un Psyduck confundido si preferís */}
       <span style={{ fontSize: "72px", marginBottom: "20px" }}>🤷‍♂️</span>
 
       <h1 style={{ fontSize: "36px", color: "#ff3e3e", margin: "0 0 10px 0" }}>
@@ -32,7 +31,6 @@ const NotFound: React.FC = () => {
         ¡Un Snorlax salvaje bloquea el camino! La página que buscas no existe.
       </h2>
 
-      {/* Botón obligatorio usando Link para volver a la SPA sin recargar */}
       <Link
         to="/"
         style={{
