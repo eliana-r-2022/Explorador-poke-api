@@ -6,20 +6,21 @@ import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Details from "./pages/Details";
 import NotFound from "./pages/NotFound";
+import Favorites from "./pages/Favorites";
 import "./App.css";
 
 function App() {
   return (
     <BrowserRouter>
-      {/* Envolvemos todo lo que necesite acceder al estado global */}
       <FavoritesProvider>
         <Header />
 
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/item/:id" element={<Details />} />
-          <Route path="*" element={<NotFound />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/favoritos" element={<Favorites />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
 
         <Footer />

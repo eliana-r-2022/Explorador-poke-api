@@ -14,6 +14,13 @@ const Header: React.FC = () => {
       <Link to="/login" className="header-login-btn">
         👤 Ingreso Entrenador
       </Link>
+      <Link
+        to="/favoritos"
+        className="btn-favorites"
+        style={{ textDecoration: "none" }}
+      >
+        ⭐ Ver Favoritos
+      </Link>
     </header>
   );
 };
